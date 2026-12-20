@@ -1,0 +1,9 @@
+PedalScan | TDD
+1. Gebruik Use this template op https://github.com/uantwerp-tdd/tddf-template met een anoniem account en privé-e-mail voor commits. Bewaar de README van het sjabloon en vul die zelf in.
+2. Neem index.html, style.css en script.js over in de hoofdmap. In GitHub kan je per bestand het potlood gebruiken en de inhoud vervangen. LEESMIJ.txt hoef je niet te publiceren.
+3. Teachable Machine > Export Model > TensorFlow.js > Download my model. Pak uit en zet model.json, metadata.json en weights.bin rechtstreeks in model/. Respecteer hoofdletters. Behoud de klassen Look Keo, Shimano SPD en Shimano SPD sl.
+4. Plaats de gebruikte trainingsbeelden per klasse in images/. Houd de afzonderlijke testbeelden buiten de training. Verwijder persoonsgegevens. De lege .gitkeep-bestanden zijn enkel tijdelijke plaatshouders.
+5. Settings > Pages > Deploy from a branch > main > / (root). Open de HTTPS-link. De scripts laden via jsDelivr en vereisen internet. Vernieuw de pagina na een modelwijziging.
+6. Test zelf op desktop en telefoon. Probeer camera openen, toegang weigeren, sluiten, wisselen (indien meerdere camera's), een foto kiezen en scannen. Controleer of het camera-icoon van je toestel verdwijnt na sluiten. Het voorbeeld is een illustratie.
+7. Test elke klasse van voor en achter bij verschillende achtergronden. Plaats het pedaal midden in het kader. Vergelijk 100% en een kleiner kader op dezelfde foto. De scanner analyseert bij elke druk één uitsnede. Noteer zowel verwisselingen als scans zonder duidelijke match. De grens van 90% is een startwaarde. De scores zijn geen garantie. Zonder aparte achtergrondklasse kan ook een leeg beeld een hoge score krijgen.
+8. Vul je README, demo en testbevindingen zelf aan. Voorzie een schermopname als reserve voor je presentatie.

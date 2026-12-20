@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102823">
+<title>PedalScan · Vind je schoenplaatjes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong><i>///</i> PedalScan</strong><small>FIETSEN &nbsp; / &nbsp; MATERIAAL</small></header>
+<main>
+<section id="input-section" aria-label="Scanner">
+<div class="view">
+<video id="webcam" muted autoplay playsinline hidden></video>
+<canvas id="photo" width="900" height="900" hidden></canvas>
+<svg id="example" viewBox="0 0 360 360" aria-hidden="true">
+<g transform="rotate(-23 180 180)" stroke="#d6e7dc" stroke-width="4" fill="#16352f" stroke-linejoin="round">
+<path d="M66 159h124v41H66z"/><path d="M40 166h45v27H40z"/>
+<path d="M49 166v27m9-27v27m9-27v27" stroke-width="2"/>
+<path d="M111 155l20-60q4-14 21-14h68q20 0 25 14l33 65q8 17-1 35l-23 45q-9 17-27 17h-83q-20 0-23-21l-10-44z"/>
+<path d="M144 145l11-35h61l19 35q4 8-7 8h-76q-11 0-8-8zM147 205h86l-13 25h-65z" fill="#102823"/>
+<rect x="101" y="160" width="176" height="38" rx="14"/>
+<path d="M141 237v28h98v-28zM150 80v14h74V80" stroke="#c3fc61"/>
+<path d="M165 246h50m-88-67h121" stroke-width="2"/>
+</g></svg>
+<div id="frame"></div>
+</div>
+<div class="tools">
+<button id="start-btn">Camera openen</button>
+<button id="flip" hidden>Wissel</button>
+<button id="stop" hidden>Sluit</button>
+<button id="fileBtn">Foto kiezen</button>
+<input type="file" id="file" accept="image/*" hidden>
+</div>
+</section>
+<section id="result-section">
+<small id="status" role="status">Model laden…</small>
+<h1>Welke plaatjes <br>passen er?</h1>
+<p>Richt je camera op één pedaal. Zorg dat het volledige pedaal het groene kader zo goed mogelijk vult.</p>
+<div id="controls" hidden>
+<label for="size">Scankader <span id="percent">80%</span></label>
+<input id="size" type="range" min="35" max="100" value="80">
+</div>
+<button id="scan" hidden>Scan pedaal →</button>
+<div id="label-container" aria-live="polite">
+<h2 id="title">Klaar om te starten</h2>
+<p id="message">Open de camera of kies een foto met het pedaal in het midden.</p>
+</div>
+<div id="scores"></div>
+<details><summary>Tips voor een goede scan</summary>
+<p>Fotografeer het brede klikvlak van bovenaf bij daglicht. Vermijd schaduw en houd je vingers buiten het kader. Herhaal de scan vanaf een andere hoek.</p>
+<p>De scanner kent LOOK Kéo, Shimano SPD en Shimano SPD-SL. Ook een onbekend voorwerp kan een hoge score krijgen. Controleer het model op je pedaal en de bevestiging op je schoen.</p></details>
+</section>
+</main>
+<footer>PedalScan &nbsp; / &nbsp; Camerabeelden blijven op je toestel.</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script defer src="script.js"></script>
+</body></html>
